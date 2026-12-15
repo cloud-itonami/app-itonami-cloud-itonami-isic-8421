@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8421
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.consularservicesadministration.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8421")
+  (:iri-base "https://itonami.cloud/ns/consular-services-administration#")
+
+  (class :consular-services-administration/VisaApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:consular-services-administration/DomainGovernedArtifact])
+    (:primary-key :consular-services-administration/entityId)
+    (:required [:consular-services-administration/entityId :consular-services-administration/applicationNumber :consular-services-administration/applicantName :consular-services-administration/applicantNationality :consular-services-administration/visaCategory :consular-services-administration/submissionTimestamp :consular-services-administration/status])
+    (:invariant "All actor actions must be gated by a governor approval; no action may proceed without a valid governorApprovalId in the audit trail.")
+    (:meaning "governor"))
+
+  (class :consular-services-administration/ConsularDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:consular-services-administration/DomainGovernedArtifact])
+    (:primary-key :consular-services-administration/entityId)
+    (:required [:consular-services-administration/entityId :consular-services-administration/documentType :consular-services-administration/documentNumber :consular-services-administration/issuingAuthority :consular-services-administration/verificationStatus :consular-services-administration/verificationTimestamp :consular-services-administration/integrityHash])
+    (:invariant "The intake actor may only process administrative and consular operations; it is permanently forbidden from making visa decisions, diplomatic")
+    (:meaning "actor"))
+
+  (class :consular-services-administration/ServiceAppointment
+    (:extends [:kotoba/Resource])
+    (:implements [:consular-services-administration/DomainGovernedArtifact])
+    (:primary-key :consular-services-administration/entityId)
+    (:required [:consular-services-administration/entityId :consular-services-administration/appointmentNumber :consular-services-administration/serviceType :consular-services-administration/scheduledDate :consular-services-administration/consularOfficer :consular-services-administration/isCompleted :consular-services-administration/waitTimeMinutes])
+    (:invariant "Every audit ledger entry must be immutable once written; no modification or deletion of audit records is permitted under any circumstances.")
+    (:meaning "compliance"))
+
+  (class :consular-services-administration/DiplomaticCorrespondence
+    (:extends [:kotoba/Resource])
+    (:implements [:consular-services-administration/DomainGovernedArtifact])
+    (:primary-key :consular-services-administration/entityId)
+    (:required [:consular-services-administration/entityId :consular-services-administration/correspondenceId :consular-services-administration/recipientOffice :consular-services-administration/subjectLine :consular-services-administration/draftTimestamp :consular-services-administration/isSigned :consular-services-administration/signedBy])
+    (:invariant "Diplomatic correspondence may only be dispatched after a human official has signed; the actor may draft but never sign or dispatch independe")
+    (:meaning "authority-boundary"))
+
+  (class :consular-services-administration/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:consular-services-administration/DomainGovernedArtifact])
+    (:primary-key :consular-services-administration/entityId)
+    (:required [:consular-services-administration/entityId :consular-services-administration/actionType :consular-services-administration/actorIdentity :consular-services-administration/governorApprovalId :consular-services-administration/entryTimestamp :consular-services-administration/targetEntityId :consular-services-administration/isImmutable])
+    (:invariant "Every consular document must have a valid integrityHash before verification status can transition to verified; hash mismatch blocks verifica")
+    (:meaning "verification"))
+
+  (class :consular-services-administration/TravelAdvisoryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:consular-services-administration/DomainGovernedArtifact])
+    (:primary-key :consular-services-administration/entityId)
+    (:required [:consular-services-administration/entityId :consular-services-administration/countryCode :consular-services-administration/advisoryLevel :consular-services-administration/effectiveDate :consular-services-administration/expiryDate :consular-services-administration/sourceAuthority :consular-services-administration/lastUpdated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A logged travel advisory data point for a specific country or region, used to inform visa processing and applicant guidance."))
+
+  (relation :consular-services-administration/visaApplicationHasDocuments
+    (:from :consular-services-administration/VisaApplication)
+    (:to :consular-services-administration/ConsularDocument)
+    (:foreign-key :consular-services-administration/entityId))
+
+  (relation :consular-services-administration/visaApplicationHasAppointment
+    (:from :consular-services-administration/VisaApplication)
+    (:to :consular-services-administration/ServiceAppointment)
+    (:foreign-key :consular-services-administration/entityId))
+
+  (relation :consular-services-administration/auditEntryReferencesEntity
+    (:from :consular-services-administration/AuditLedgerEntry)
+    (:to :consular-services-administration/VisaApplication)
+    (:foreign-key :consular-services-administration/entityId))
+
+  (relation :consular-services-administration/auditEntryReferencesCorrespondence
+    (:from :consular-services-administration/AuditLedgerEntry)
+    (:to :consular-services-administration/DiplomaticCorrespondence)
+    (:foreign-key :consular-services-administration/entityId))
+
+  (relation :consular-services-administration/travelAdvisoryInfluencesVisaProcessing
+    (:from :consular-services-administration/TravelAdvisoryRecord)
+    (:to :consular-services-administration/VisaApplication)
+    (:foreign-key :consular-services-administration/entityId))
+
+  (action :consular-services-administration/register-visa-application
+    (:target :consular-services-administration/VisaApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new visa application record from applicant intake data, assigning an application number and setting initial status to pending."))
+
+  (action :consular-services-administration/verify-consular-document
+    (:target :consular-services-administration/ConsularDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a consular document as verified after integrity check and authenticity confirmation, updating the verification timestamp and status."))
+
+  (action :consular-services-administration/schedule-service-appointment
+    (:target :consular-services-administration/ServiceAppointment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Books a new consular service appointment, assigning a consular officer and setting the scheduled date based on availability."))
+
+  (action :consular-services-administration/draft-diplomatic-correspondence
+    (:target :consular-services-administration/DiplomaticCorrespondence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a draft diplomatic correspondence record for human review and signature, recording the draft timestamp."))
+
+  (action :consular-services-administration/record-audit-ledger-entry
+    (:target :consular-services-administration/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry capturing the actor identity, governor approval reference, and action details for compliance documentation."))
+
+  (action :consular-services-administration/update-travel-advisory
+    (:target :consular-services-administration/TravelAdvisoryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates or creates a travel advisory record for a country, setting the advisory level, effective date, and source authority."))
+
+)

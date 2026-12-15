@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-842-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8421",
+  "ontologySha256": "4c4cf50cc3610eb12a618962c0257d0faf5d4aef8d4863743be78316e75207aa",
+  "ontologyMetadataSha256": "c602447041ae69d4a32f72a87806eb95ac1f12e8ae9581b2e0e8258a64263b7b",
+  "sdkTreeSha256": "98d6b04e779a8d44df3ac3ab7c59865e7da5eb6490af5e37ab0a3c3fd200351e",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a9320c1486e2245f30851b1b75b99b0ae7a0faf74553e598c5a62ef92b15adeb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3de169822163155f6a267fdc980fb1306014a70e01a3f331f8d696a34323be85"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3cadd6c84fff06a2bf1acf1e72e153b2b573372f398a7a6f58e5f83ea861d22f"
+    },
+    {
+      "path": "sdk/ontology/actions/draftDiplomaticCorrespondence.ts",
+      "sha256": "d3fcf1ddd952580c244ca244e2d06a1ece22742555df6d16801eec39e52536e2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditLedgerEntry.ts",
+      "sha256": "a0026df5eeef405d24021535316e76d5d404408bf51510c28b0af8a2d414a784"
+    },
+    {
+      "path": "sdk/ontology/actions/registerVisaApplication.ts",
+      "sha256": "2b105d3c599887aa64afb0db12b2ab679709458d3ad320cb0a6da340543ff5e8"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleServiceAppointment.ts",
+      "sha256": "81dbca27dd2a2672689c21ea37d8009667cd8c362ed40b032728a76d23484f8f"
+    },
+    {
+      "path": "sdk/ontology/actions/updateTravelAdvisory.ts",
+      "sha256": "2eab92d972eaa47a54b6fd65c6942be988d63b6c2a7c936c4396980703784056"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyConsularDocument.ts",
+      "sha256": "3d08d644b4aa3250462b1f9ad6d5e3027f1dee8dc21ae6321cfd0628dac00c17"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a38a6d71a705a53794d9c379fb2143b495ae66ded40b32d0956e7dbfa31c6e1f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "dde29427f6c2e77fc21b9eaec8a46077abe3f2690719a084651f5ecd922cc63b"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "8338b0517f0b65545c350565fc559219b56a46b30d938ffe92d67a4fb85f1189"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsularDocument.ts",
+      "sha256": "ce317299dcd0530235be07a9f1dc8c6178a99e2b4b5804a3e13f603f44dbc440"
+    },
+    {
+      "path": "sdk/ontology/objects/DiplomaticCorrespondence.ts",
+      "sha256": "de60a8da84797ea6dff9a95336d3d0659ac9ebf48ebc1cd7e782c9c394fc0ef1"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceAppointment.ts",
+      "sha256": "f092b47314ab878c9643b8186e3987efa9577f69ff76292e47686079a9f33156"
+    },
+    {
+      "path": "sdk/ontology/objects/TravelAdvisoryRecord.ts",
+      "sha256": "9a1e388c1f7c3f821ce2abe183ffa9579d741540e92f803549f0cfdfd54966fe"
+    },
+    {
+      "path": "sdk/ontology/objects/VisaApplication.ts",
+      "sha256": "0920ca5caaaaff1019b4cc083a1d4d21f3c8dd8f9d790a67bf7601175fc4dbc6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
