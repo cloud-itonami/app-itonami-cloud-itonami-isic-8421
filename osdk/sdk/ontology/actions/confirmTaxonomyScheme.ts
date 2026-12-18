@@ -8,19 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace scheduleServiceAppointment {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appointmentNumber: {
-      displayName: 'AppointmentNumber';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consularOfficer: {
-      displayName: 'ConsularOfficer';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,12 +41,6 @@ export namespace scheduleServiceAppointment {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,20 +53,32 @@ export namespace scheduleServiceAppointment {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    scheduledDate: {
-      displayName: 'ScheduledDate';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    serviceType: {
-      displayName: 'ServiceType';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,111 +95,108 @@ export namespace scheduleServiceAppointment {
       nullable: false;
       type: 'string';
     };
-    waitTimeMinutes: {
-      displayName: 'WaitTimeMinutes';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Books a new consular service appointment, assigning a consular officer and setting the scheduled date based on availability.
+   * Confirm ISIC-8421 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly appointmentNumber: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly consularOfficer?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly serviceType: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waitTimeMinutes?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Books a new consular service appointment, assigning a consular officer and setting the scheduled date based on availability.
+     * Confirm ISIC-8421 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: scheduleServiceAppointment.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<scheduleServiceAppointment.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Books a new consular service appointment, assigning a consular officer and setting the scheduled date based on availability.
+ * Confirm ISIC-8421 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} appointmentNumber
- * @param {ActionParam.PrimitiveType<"string">} [consularOfficer]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDate
- * @param {ActionParam.PrimitiveType<"string">} serviceType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [waitTimeMinutes]
  */
-export interface scheduleServiceAppointment extends ActionDefinition<scheduleServiceAppointment.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'scheduleServiceAppointment';
-    description: 'Books a new consular service appointment, assigning a consular officer and setting the scheduled date based on availability.';
-    displayName: 'Schedule Service Appointment';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-8421 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      ServiceAppointment: {
+      Isic8421SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: scheduleServiceAppointment.ParamsDefinition;
-    rid: 'ri.action.schedule-service-appointment';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'schedule-service-appointment';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: scheduleServiceAppointment.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'scheduleServiceAppointment';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'schedule-service-appointment';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const scheduleServiceAppointment: scheduleServiceAppointment = {
-  apiName: 'scheduleServiceAppointment',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'schedule-service-appointment',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VisaApplication } from './VisaApplication.js';
+import type { Isic8421SchemeEntry } from './Isic8421SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceAppointment {
+export namespace Isic8421Receipt {
   export type PropertyKeys =
-    | 'appointmentNumber'
-    | 'consularOfficer'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'scheduledDate'
-    | 'serviceType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'waitTimeMinutes';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentApplication: $SingleLinkAccessor<VisaApplication>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8421SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppointmentNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly appointmentNumber: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsularOfficer'
-     */
-    readonly consularOfficer: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace ServiceAppointment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,21 +70,39 @@ export namespace ServiceAppointment {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ServiceType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly serviceType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace ServiceAppointment {
     /**
      *   property status: active
      *
-     *   display name: 'WaitTimeMinutes'
+     *   display name: 'VerifiedAt'
      */
-    readonly waitTimeMinutes: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceAppointment, ServiceAppointment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8421Receipt, Isic8421Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceAppointment.Props = keyof ServiceAppointment.Props,
-  > = $Osdk.Instance<ServiceAppointment, OPTIONS, K>;
+    K extends keyof Isic8421Receipt.Props = keyof Isic8421Receipt.Props,
+  > = $Osdk.Instance<Isic8421Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceAppointment.Props = keyof ServiceAppointment.Props,
+    K extends keyof Isic8421Receipt.Props = keyof Isic8421Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceAppointment extends $ObjectTypeDefinition {
+export interface Isic8421Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceAppointment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8421Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceAppointment.ObjectSet;
-    props: ServiceAppointment.Props;
-    linksType: ServiceAppointment.Links;
-    strictProps: ServiceAppointment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceAppointment';
-    description: 'A scheduled consular service session such as passport renewal, notarization, or document pickup.';
-    displayName: 'Service Appointment';
+    objectSet: Isic8421Receipt.ObjectSet;
+    props: Isic8421Receipt.Props;
+    linksType: Isic8421Receipt.Links;
+    strictProps: Isic8421Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8421Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8421.';
+    displayName: 'ISIC-8421 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface ServiceAppointment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentApplication: $ObjectMetadata.Link<VisaApplication, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8421SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppointmentNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      appointmentNumber: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsularOfficer'
-       */
-      consularOfficer: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface ServiceAppointment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,21 +205,39 @@ export interface ServiceAppointment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'ReceiptId'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceType'
+       *   display name: 'RepositoryAnchorId'
        */
-      serviceType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface ServiceAppointment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WaitTimeMinutes'
+       *   display name: 'VerifiedAt'
        */
-      waitTimeMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceAppointment';
+    rid: 'ri.Isic8421Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceAppointment = {
+export const Isic8421Receipt = {
   type: 'object',
-  apiName: 'ServiceAppointment',
+  apiName: 'Isic8421Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceAppointment',
+    rid: 'ri.Isic8421Receipt',
   },
-} satisfies ServiceAppointment & { internalDoNotUseMetadata: { rid: string } } as ServiceAppointment;
+} satisfies Isic8421Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8421Receipt;
